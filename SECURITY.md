@@ -1,6 +1,6 @@
 # Security
 
-The scripts in this repository are read-only: they query settings and write report files, and they make no changes to the system.
+The audit scripts read settings and write report files without changing system configuration. When run as administrator, the endpoint audit also exports the local security policy to a temporary file for processing.
 
 If you find a security problem in a script, email bugs@hans.study rather than opening a public issue.
 

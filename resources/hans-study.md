@@ -1,6 +1,6 @@
 # hans.study
 
-Hans Study is an independent network and security consultant in Ontario, Canada. These are the CPCSC pages, the free book, the templates, and the tools published at [hans.study](https://hans.study).
+Hans Study is an independent IT/OT infrastructure and security consultant in Ontario, Canada. These are the CPCSC pages, the free book, the templates, and the tools published at [hans.study](https://hans.study).
 
 ## CPCSC hub
 
@@ -20,7 +20,9 @@ Hans Study is an independent network and security consultant in Ontario, Canada.
 
 ## The book
 
-[The Study Guide to CPCSC Readiness: A Field Reference for Canadian Defense Suppliers](https://hans.study/cpcsc_book/) is Book 3 in The Study Guide series. First edition, revision 1.3.2. 12 chapters, free to read online or download. CC BY-ND 4.0. Prefer the concept DOI [10.5281/zenodo.23145960](https://doi.org/10.5281/zenodo.23145960) for citations; the current deposit is [Zenodo record 23171055](https://zenodo.org/records/23171055) (v1.3.2).
+[The Study Guide to CPCSC Readiness: A Field Reference for Canadian Defense Suppliers](https://hans.study/cpcsc_book/) is book 3 in The Study Guide series. The first edition, revision 1.3, has 12 chapters and is available under CC BY-ND 4.0.
+
+Use the [concept DOI](https://doi.org/10.5281/zenodo.23145960) to cite the book across versions. [Zenodo deposit v1.3.2](https://zenodo.org/records/23171055) contains the same PDF as the site.
 
 - [Read it online](https://hans.study/cpcsc_book/)
 - [Download the PDF](https://hans.study/cpcsc_book/hans-study-the-study-guide-to-cpcsc-readiness.pdf) (61 pages, ISBN 978-1-0680175-2-0)
@@ -61,13 +63,13 @@ Hans Study is an independent network and security consultant in Ontario, Canada.
 | [Shared responsibility matrix](https://hans.study/cpcsc/templates/shared-responsibility-matrix/) | Who operates, who holds evidence, what arrives when |
 | [System security plan outline](https://hans.study/cpcsc/templates/system-security-plan-outline/) | The 9 sections an assessor expects |
 
-## Free tools
+## Tools and audio
 
 | Tool | What it does |
 |---|---|
 | [Policy builder](https://hans.study/tools/policy-builder/) | Fills the policy templates with your company's details |
 | [Study Windows Configuration Utility](https://hans.study/tools/workstation-config/) | Windows hardening settings, including several the [audit script](../scripts/) checks |
-| [Study CryptoConfig](https://hans.study/tools/studycrypto/) | Windows SCHANNEL cryptographic configuration (coming soon) |
+| [CPCSC Bytes](https://hans.study/cpcsc-bytes/) | Audio episodes and transcripts for Canadian defence suppliers |
 | [Switch configuration audit](https://hans.study/tools/switch-config-audit/) | Reviews a switch configuration against hardening practice |
 | [All tools](https://hans.study/tools/) | Subnet and conductor calculators, a switch configuration generator, and more |
 

@@ -2,9 +2,7 @@
 
 6 requirements, 2 at Level 1. Patch on a cadence with proof, run current malware protection everywhere in scope, act on the alerts your own tools raise, and do administrative work only from a dedicated, isolated workstation.
 
-What a first assessment tends to find: "we patch when we can," Windows patched and nothing else, alerts landing in a mailbox nobody owns.
-
-The work: "critical patches inside 14 days, the rest monthly, exceptions recorded," with the patch report joining the evidence folder and every alert routed to a ticket that gets closed.
+Compare your update inventory with the systems in scope. Include firmware and applications alongside the operating system, and check when each update was released and installed.
 
 Templates for this family:
 
@@ -19,11 +17,11 @@ Full reading for the family on hans.study: [System and information integrity](ht
 
 Identify, report, and correct flaws, and install security-relevant software and firmware updates within a time you define after release. Keep proof.
 
-Evidence to keep: patch window in policy, patch reports, evidence of installed updates.
+Evidence to keep: patch deadlines, release dates, installation records, and a list of outstanding software and firmware updates.
 
 You set: time period. Record each value in your system security plan.
 
-Audit script: Checks the last successful OS or software update against `-PatchDays`, ignoring definition updates, and any pending reboot.
+The audit script compares the age of the last qualifying Windows update with `-PatchDays` and checks for a pending reboot. A recent installation can coexist with overdue patches.
 
 [hans.study reading](https://hans.study/cpcsc/requirements/system-and-information-integrity/#03.14.01) · [ITSP.10.171 text](https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171)
 
@@ -31,13 +29,15 @@ Audit script: Checks the last successful OS or software update against `-PatchDa
 
 ## 03.14.02 Malicious code protection (Level 1)
 
-Run malicious code protection at system entry and exit points, keep it current, and configure it to scan on a schedule and in real time as files are opened or downloaded.
+Protect system entry and exit points against malicious code. Update the protection as releases become available under your change procedures.
 
-Evidence to keep: endpoint console showing current, scanning, and blocking, plus the update configuration.
+Schedule system scans and scan external files in real time as they're downloaded, opened, or run. Configure the system to block, quarantine, or otherwise contain malicious code when it detects it.
 
-You set: frequency. Record each value in your system security plan.
+Evidence to keep: update settings and status, scan schedule, real-time protection settings, and the action configured for detections.
 
-Audit script: Checks Defender (normal mode, current signatures) or a registered third-party product.
+You set: how often to run scheduled scans. Record the frequency in your system security plan.
+
+The audit script checks Defender's operating mode and signature age. If another product is registered, confirm its protection status and update history in its own console.
 
 [hans.study reading](https://hans.study/cpcsc/requirements/system-and-information-integrity/#03.14.02) · [ITSP.10.171 text](https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171)
 
@@ -75,9 +75,11 @@ Evidence to keep: records retention schedule, disposal procedure.
 
 ## 03.14.09 Dedicated administration workstation
 
-Do administrative and superuser work only from a dedicated, hardened physical workstation isolated from other functions and from the internet. Remote connections use a carrier private network, such as VPLS or MPLS, with VPN encryption. Canada added this requirement to the NIST set.
+Use a dedicated, hardened physical workstation or thin client for administrative and superuser tasks. Isolate it from other functions and networks, including the internet, and keep separate devices for each security domain.
 
-Evidence to keep: list of administration workstations, hardening configuration, diagram of the paths they use.
+Remote connections to the target network require a carrier private network such as VPLS or MPLS with VPN encryption. The discussion in ITSP.10.171 also describes keeping the workstation off the domain and delivering updates without direct internet access.
+
+Evidence to keep: workstation inventory by security domain, hardening settings, update process, and a diagram showing isolation and remote connections.
 
 Audit script: Manual item: a script on one endpoint can't show where administration happens.
 

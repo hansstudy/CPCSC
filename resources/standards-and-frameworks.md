@@ -4,9 +4,9 @@
 |---|---|
 | [ITSP.10.171](https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171) | The Cyber Centre's Canadian version of NIST SP 800-171 Revision 3. 98 requirements in 17 families. First release April 2, 2025; second release October 28, 2025 (current). |
 | [NIST SP 800-171 Rev 3](https://csrc.nist.gov/pubs/sp/800/171/r3/final) | The US document ITSP.10.171 adapts. Restructured to 97 requirements: duplicates consolidated, 3 families added (planning, system and services acquisition, supply chain risk management), organization-defined parameters introduced. |
-| [NIST SP 800-171 Rev 2](https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final) | 110 requirements for controlled unclassified information on non-federal systems. What CMMC assesses. |
+| [NIST SP 800-171 Rev 2](https://csrc.nist.gov/pubs/sp/800/171/r2/upd1/final) | 110 requirements for controlled unclassified information on non-federal systems. CMMC Level 2 uses this revision. |
 | [NIST SP 800-171A Rev 3](https://csrc.nist.gov/pubs/sp/800/171/a/r3/final) | Assessment procedures: determination statements and the 3 methods (examine, interview, test). PSPC's Level 1 criteria are a Canadian version. |
-| [NIST SP 800-172](https://csrc.nist.gov/pubs/sp/800/172/final) | Enhanced requirements. CPCSC Level 3's additional controls are adapted from it. |
+| [NIST SP 800-172](https://csrc.nist.gov/pubs/sp/800/172/final) | The February 2021 edition supplies 24 enhanced requirements for CMMC Level 3. PSPC describes CPCSC Level 3 as 130 or more controls. |
 | [NIST SP 800-53 Rev 5](https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final) | The full US federal control catalogue. Canada's adaptation is ITSP.10.033, the security and privacy controls and assurance activities catalogue, and ITSP.10.171 aligns to it. |
 | [NIST OLIR](https://csrc.nist.gov/projects/olir) | The program that publishes official crosswalks between NIST documents. Use it for the Rev 2 to Rev 3 mapping when you map CMMC evidence onto ITSP.10.171. |
 
@@ -18,7 +18,9 @@ Rev 2 identifiers look different (`3.5.3`), and Rev 2 to Rev 3 isn't one-to-one:
 
 ## Organization-defined parameters
 
-Rev 3, and so ITSP.10.171, leaves many values to the organization: the inactivity period before an account is disabled, failed logons before lockout, log retention, patch windows. Unless a contract names a value, you choose it, record it in your system security plan, and defend it at assessment. Annex B of ITSP.10.171 lists them. The [audit script](../scripts/) takes these values as parameters for that reason, and the [gap register](../templates/gap-register.csv) has a column for them.
+Annex B of ITSP.10.171 identifies the values and choices that form part of each requirement. Check the contract and applicable government direction first, then document your selections in the system security plan and [gap register](../templates/gap-register.csv).
+
+Some [audit settings](../scripts/) serve a narrower purpose. For example, the script checks the age of antivirus signatures, while `03.14.02` asks you to define the frequency of scheduled scans.
 
 ## Machine-readable data
 

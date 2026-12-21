@@ -2,9 +2,7 @@
 
 16 requirements, 4 at Level 1. The right people reach the right data and nothing more.
 
-What a first assessment tends to find: Everyone in the "Engineering" group can reach everything Engineering ever made, 3 departed employees still have live accounts, and the shared "shop floor" login has been running since 2019.
-
-The work: Least privilege applied to the enclave. Role-based groups scoped to need, a joiner-mover-leaver process that fires the day someone changes roles, no shared accounts touching Specified Information, and remote access that terminates on the enclave's edge under MFA. Quarterly access reviews with a dated record turn this family from a hope into evidence.
+Compare the accounts still enabled with the list of people who need access today. Check group membership against each person's current duties, including anyone who changed roles.
 
 Templates for this family:
 
@@ -17,11 +15,17 @@ Full reading for the family on hans.study: [Access control](https://hans.study/c
 
 ## 03.01.01 Account management (Level 1)
 
-Decide which kinds of accounts are allowed and which are banned, then create, change, disable, and remove them by a written process. Every account has an owner, group or role, and set privileges, and unused accounts get disabled on a schedule you define.
+Define which account types you allow and prohibit. Use a written process to create, enable, change, disable, and remove accounts.
 
-Evidence to keep: account list with owners and roles, disable and review dates, the account policy.
+Record each authorized user, their roles and groups, and the permissions they need for the work. Grant access only for approved use and monitor account activity.
 
-You set: time period, circumstances. Record each value in your system security plan.
+Disable expired accounts, accounts with no remaining user, and accounts that violate policy. Also disable accounts after the inactivity limit or when you identify a significant risk associated with the user.
+
+Notify account managers and designated staff when access is no longer needed, someone leaves or transfers, or their usage or need to know changes. Require users to log out under the conditions you define.
+
+Evidence to keep: account policy, account and role list, activity reviews, disable dates, notifications, and logout rules.
+
+You set: the inactivity limit for disabling an account, a notification deadline for each of the 3 events, the expected idle time before logout, and any other circumstances requiring logout. Record all 6 decisions in the system security plan.
 
 Audit script: Checks the built-in Guest account and enabled local accounts idle past `-InactiveDays`.
 
@@ -181,9 +185,11 @@ Evidence to keep: mobile device policy, enrolment list, encryption status report
 
 ## 03.01.20 Use of external systems (Level 1)
 
-External systems, such as personal devices, a client's network, or a cloud service, are prohibited unless specifically authorized. When you authorize one, set the conditions it must meet first.
+Allow only specifically authorized external systems. Before use, define the security requirements, verify that each system meets them, and retain the approved connection or processing agreement with the host organization.
 
-Evidence to keep: policy on personal and external systems, list of authorized external systems, agreements.
+Restrict how people can use your organization's portable storage devices on external systems.
+
+Evidence to keep: authorized systems, verification results, approved agreements, and restrictions on portable storage.
 
 You set: security requirements. Record each value in your system security plan.
 
@@ -193,9 +199,9 @@ You set: security requirements. Record each value in your system security plan.
 
 ## 03.01.22 Publicly accessible content (Level 1)
 
-Train the people who post to your website and social accounts so Specified Information doesn't end up there, and review public content periodically for anything that slipped through.
+Train everyone authorized to publish so they can identify Specified Information before it goes online. Review public content and remove any Specified Information you find.
 
-Evidence to keep: posting procedure, review records with dates, training record.
+Evidence to keep: publisher training records, dated content reviews, and records of any removals.
 
 [hans.study reading](https://hans.study/cpcsc/requirements/access-control/#03.01.22) · [ITSP.10.171 text](https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171)
 

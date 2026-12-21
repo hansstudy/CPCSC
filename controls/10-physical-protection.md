@@ -2,9 +2,7 @@
 
 5 requirements, 2 at Level 1. The hardware holding protected data sits behind physical access control with a short key list.
 
-What a first assessment tends to find: The server closet is also the janitor's closet.
-
-The work: A lock with a short key list, a visitor log and escort rule, cameras on entries and main routes, and held-open alarms on the enclave door.
+Walk the route from the entrance to the equipment and the places where people collect printed material. Check who can get in and how you would confirm a visitor was escorted.
 
 Templates for this family:
 
@@ -50,9 +48,11 @@ You set: security requirements. Record each value in your system security plan.
 
 ## 03.10.07 Physical access control (Level 1)
 
-Verify physical access authorization at entry and exit points, control access with systems, devices, or guards, keep audit logs, and escort visitors and control what they do.
+Verify authorization before admitting anyone and control entry and exit with physical access systems, devices, or guards. Keep access logs, escort visitors, and supervise their activities.
 
-Evidence to keep: door control records, visitor log, key and card control, output device controls.
+Secure keys, combinations, and other access devices. Restrict physical access to printers and other output devices so only authorized people can collect Specified Information.
+
+Evidence to keep: entry and exit logs, visitor and escort records, key and card registers, procedures for changing combinations, and checks on access to output devices.
 
 [hans.study reading](https://hans.study/cpcsc/requirements/physical-protection/#03.10.07) · [ITSP.10.171 text](https://www.cyber.gc.ca/en/guidance/protecting-specified-information-non-government-canada-systems-and-organizations-itsp10171)
 

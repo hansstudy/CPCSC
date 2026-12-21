@@ -2,7 +2,7 @@
   "standard": "ITSP.10.171, second release, October 28, 2025",
   "identifiers": "Identical to NIST SP 800-171 Rev 3 identifiers; 03.14.09 is the Canadian addition with no NIST equivalent",
   "level1_source": "PSPC CPCSC Level 1 criteria",
-  "last_verified": "2026-10-05",
+  "last_verified": "2026-12-20",
   "total": 98,
   "level1": 13,
   "families": [

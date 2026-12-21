@@ -77,5 +77,5 @@ side += [f"- [{n[9:11]} {label(n)}]({n})" for n in fam]
 side += ["", "Resources", "- [Overview](Resources)"] + [f"- [{label(n)}]({n})" for n in res]
 side += ["", "More", "- [Scripts](Scripts)", "- [Templates](Templates)", f"- [hans.study/cpcsc](https://hans.study/cpcsc/)", f"- [Suggest a resource](https://github.com/{REPO}/issues/new?template=suggest-a-resource.yml)"]
 (out / "_Sidebar.md").write_text("\n".join(side) + "\n", encoding="utf-8")
-(out / "_Footer.md").write_text("Maintained by Hans Study, independent network and security consultant, Ontario, Canada. [hans.study](https://hans.study) · Content CC BY 4.0, scripts MIT. Source of truth: the [repository](https://github.com/" + REPO + "). Edit there, not here.\n", encoding="utf-8")
+(out / "_Footer.md").write_text("Maintained by Hans Study, independent IT/OT infrastructure and security consultant, Ontario, Canada. [hans.study](https://hans.study) · Content CC BY 4.0, scripts MIT. Source of truth: the [repository](https://github.com/" + REPO + "). Edit there, not here.\n", encoding="utf-8")
 print(f"Built {len(PAGES) + 2} wiki files in {out}")

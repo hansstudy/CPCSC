@@ -2,9 +2,7 @@
 
 8 requirements, 3 at Level 1. Know who is on the system before it does anything.
 
-What a first assessment tends to find: MFA on the VPN maybe, absent on email, absent on the domain, absent on the cloud tenant's admin plane.
-
-The work: MFA on every path to Specified Information and on every privileged account, unique IDs, a written password policy that matches the one applied, and replay-resistant mechanisms. At Level 2 none of this is negotiable, and it shouldn't be at your company regardless of the program.
+Check where users sign in, including email, remote access, and cloud administration. Look at the policy that applies to each sign-in and confirm it works.
 
 Templates for this family:
 
@@ -27,9 +25,11 @@ You set: circumstances or situations requiring re-authentication. Record each va
 
 ## 03.05.02 Device identification and authentication (Level 1)
 
-Uniquely identify and authenticate the devices you've chosen before they connect. 802.1X, certificates, or a managed device list are common approaches.
+Choose which devices or device types must authenticate. Before a connection is established, verify each device's unique identity, for example through certificate-based 802.1X.
 
-Evidence to keep: device inventory, 802.1X or certificate configuration, the device types you chose.
+An inventory tells you which devices you expect. Connection records show which devices authenticated.
+
+Evidence to keep: selected device types, inventory, authentication settings, and results from permitted and rejected connection tests.
 
 You set: devices or types of devices. Record each value in your system security plan.
 
@@ -39,9 +39,9 @@ You set: devices or types of devices. Record each value in your system security 
 
 ## 03.05.03 Multi-factor authentication (Level 1)
 
-Strong multi-factor authentication for privileged and non-privileged accounts. This is the Level 1 requirement CMMC Level 1 doesn't have.
+Require strong multi-factor authentication for both privileged and non-privileged user accounts in scope. Check that the policy applies when each group signs in.
 
-Evidence to keep: MFA policy, conditional access or MFA configuration, enrolment report covering every account.
+Evidence to keep: MFA policy, enforcement settings, enrolment records, and sign-in results for both account types.
 
 Audit script: Manual item: the evidence lives in your identity provider.
 

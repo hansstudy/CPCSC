@@ -8,12 +8,11 @@
     Canada's CPCSC program), each mapped to NIST SP 800-171 Rev 3 (same identifiers), the nearest
     NIST SP 800-171 Rev 2 requirements, and the CMMC level those Rev 2 requirements sit at.
 
-    The script changes nothing on the machine. It reads settings and writes a report (JSON, CSV,
-    and HTML) to -OutputPath.
+    The script leaves system settings unchanged. It writes JSON, CSV, and optional HTML reports
+    to -OutputPath and uses a temporary file for the security policy export when elevated.
 
-    It covers settings a script can see. Many requirements (policies, training, physical security,
-    MFA on cloud services, the dedicated admin workstation) need evidence a script can't collect;
-    those appear in the report as MANUAL items so they aren't forgotten.
+    The report covers selected endpoint settings. Items such as MFA and dedicated administration
+    workstations require manual review. Collect policy, training, and physical security evidence separately.
 
     A PASS here is evidence for one machine. It is not a CPCSC attestation or certification.
 
@@ -24,13 +23,14 @@
     Organization-defined parameter for 03.01.01: enabled local accounts unused for longer than this are flagged. Default 30.
 
 .PARAMETER PatchDays
-    Organization-defined parameter for 03.14.01: the most recent successful update must be newer than this. Default 30.
+    Maximum age in days of the latest qualifying Windows Update installation. Default 30.
+    Check each software and firmware release against its own deadline for 03.14.01.
 
 .PARAMETER SignatureMaxAgeDays
-    For 03.14.02: maximum age of antivirus signatures. Default 3.
+    Maximum age of antivirus signatures in days. Default 3. Check the scan schedule separately for 03.14.02.
 
 .PARAMETER MinPasswordLength
-    Organization-defined parameter for 03.05.07. Default 14.
+    Minimum length in characters to check against the password rules for 03.05.07. Default 14.
 
 .PARAMETER LockoutThreshold
     Organization-defined parameter for 03.01.08: maximum failed attempts before lockout. Default 10.
@@ -39,7 +39,8 @@
     Organization-defined parameter for 03.01.10: maximum inactivity before the device locks. Default 900.
 
 .PARAMETER SecurityLogMinKB
-    For 03.03.01: minimum Security event log size in KB. Default 196608 (192 MB).
+    Local Security event log capacity threshold in KB. Default 196608 (192 MB).
+    Check the event selection and review frequency separately for 03.03.01.
 
 .PARAMETER NoHtml
     Skip the HTML report.
@@ -50,7 +51,7 @@
 
 .EXAMPLE
     .\Invoke-CpcscEndpointAudit.ps1 -OutputPath C:\CPCSC\evidence -InactiveDays 45 -PatchDays 14
-    Use your own organization-defined parameters, as recorded in your system security plan.
+    Set the idle account and update history thresholds for this run.
 
 .NOTES
     Project : cpcsc-itsp-10-171-readiness
@@ -367,7 +368,7 @@ try {
     }
     if ($last) {
         $age = [int]((Get-Date) - $last.Date).TotalDays
-        Add-Result -Id '03.14.01' -Check 'Most recent successful update' -Status $(if ($age -le $PatchDays) { 'PASS' } else { 'FAIL' }) -Expected "Within $PatchDays days" -Actual ('{0:yyyy-MM-dd} ({1} days ago): {2}' -f $last.Date, $age, $last.Title)
+        Add-Result -Id '03.14.01' -Check 'Most recent successful update' -Status $(if ($age -le $PatchDays) { 'PASS' } else { 'FAIL' }) -Expected "Within $PatchDays days" -Actual ('{0:yyyy-MM-dd} ({1} days ago): {2}' -f $last.Date, $age, $last.Title) -Note 'Check each software and firmware update against its release date and deadline. Other updates may be overdue.'
     } else {
         Add-Result -Id '03.14.01' -Check 'Most recent successful update' -Status FAIL -Expected "Within $PatchDays days" -Actual 'No successful OS or software update found in Windows Update history' -Note 'If updates come through WSUS, Intune, or a third-party tool, confirm there instead.'
     }
@@ -415,7 +416,7 @@ if (-not $mpOk) {
 }
 
 # --- 03.14.09 Dedicated administration workstation -------------------------------------------
-Add-Result -Id '03.14.09' -Check 'Administrative work from a dedicated, isolated workstation' -Status MANUAL -Expected 'Admin actions only from a hardened single-purpose workstation isolated from the internet' -Note 'Canada added this requirement to the NIST set. A script on one endpoint cannot prove where administration happens; document the admin workstations and the paths they use.'
+Add-Result -Id '03.14.09' -Check 'Administrative work from a dedicated, isolated workstation' -Status MANUAL -Expected 'Dedicated, hardened workstation or thin client per security domain, isolated from other functions and networks' -Note 'Review device assignments, isolation from the internet, and carrier private network and VPN protection for remote connections.'
 
 # ---------------------------------------------------------------------------------------------
 # Report
@@ -478,8 +479,9 @@ th{color:var(--wh);font-weight:600;border-bottom:1px solid var(--or)}.sub{color:
 <table><thead><tr><th>ITSP.10.171</th><th>Requirement</th><th>Check</th><th>Status</th><th>Expected</th><th>Found</th></tr></thead><tbody>
 $($rows -join "`n")
 </tbody></table>
-<div class="note">Organization-defined parameters used: inactive accounts $InactiveDays days, patch age $PatchDays days, signature age $SignatureMaxAgeDays days, password length $MinPasswordLength, lockout $LockoutThreshold attempts, device lock $ScreenLockSeconds seconds, Security log $SecurityLogMinKB KB. Record your chosen values in your system security plan.<br>
-This report is evidence for one machine. It is not a CPCSC attestation, certification, or assessment, and Rev 2 and CMMC mappings are approximate; confirm against NIST's official crosswalk. Report from Invoke-CpcscEndpointAudit $ScriptVersion, <a href="https://hans.study/cpcsc/">hans.study/cpcsc</a>.</div>
+<div class="note">Audit thresholds used for this run include account inactivity of $InactiveDays days, last update age of $PatchDays days, signature age of $SignatureMaxAgeDays days, password length of $MinPasswordLength characters, lockout at $LockoutThreshold attempts, device lock after $ScreenLockSeconds seconds, and Security log capacity of $SecurityLogMinKB KB.<br>
+Check each software and firmware update against its own deadline. Verify event selection, review frequency, and scheduled scans separately.<br>
+This report covers individual checks on one machine. A pass does not establish CPCSC compliance. Confirm the approximate Rev 2 and CMMC mappings against the source requirements. Report from Invoke-CpcscEndpointAudit $ScriptVersion, <a href="https://hans.study/cpcsc/">hans.study/cpcsc</a>.</div>
 </body></html>
 "@
     Set-Content -Path $htmlPath -Value $html -Encoding UTF8
